@@ -1,0 +1,138 @@
+{
+  "epics": [
+    {
+      "id": "E-01",
+      "title": "Fuente académica vigente por período",
+      "value": "La secretaria trabaja con una fuente central e identificable por período, evitando archivos dispersos, versiones desactualizadas y cruces entre períodos.",
+      "priority": 1,
+      "origin": ["mvp-canvas:funcionalidades-minimas", "US-01", "US-08", "R-01", "R-07", "R-11"]
+    },
+    {
+      "id": "E-02",
+      "title": "Datos académicos corregibles antes de documentos",
+      "value": "La secretaria conoce los registros y tipos de inconsistencia antes de generar documentos, reduciendo revisión manual y reprocesos.",
+      "priority": 2,
+      "origin": ["mvp-canvas:funcionalidades-minimas", "US-02", "US-07", "R-02", "R-03", "R-09"]
+    },
+    {
+      "id": "E-03",
+      "title": "Información de abanderados validada",
+      "value": "La secretaria evita generar un listado final de abanderados si faltan datos o existen promedios inconsistentes.",
+      "priority": 3,
+      "origin": ["mvp-canvas:funcionalidades-minimas", "US-03", "R-04"]
+    },
+    {
+      "id": "E-04",
+      "title": "Documentos confiables para revisión y firma",
+      "value": "Rectoría revisa documentos trazables generados desde datos validados y conoce cuándo una versión está lista para firma.",
+      "priority": 4,
+      "origin": ["mvp-canvas:funcionalidades-minimas", "US-04", "US-05", "US-06", "R-05", "R-06", "R-08", "R-10", "R-12"]
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-01",
+      "epic": "E-01",
+      "as_a": "secretaria académica",
+      "want": "cargar la información académica en una única fuente para el período seleccionado",
+      "so_that": "pueda preparar cuadros finales, promociones y abanderados sin trabajar con archivos dispersos",
+      "acceptance_criteria": ["Dado un archivo de datos académicos, cuando la secretaria lo carga para un período seleccionado, entonces queda registrado como fuente central de ese período.", "Dado que existe información cargada, cuando la secretaria consulta el período, entonces visualiza la versión vigente disponible para revisión."],
+      "estimate": 5,
+      "dependencies": [],
+      "open_questions": [],
+      "priority": 1,
+      "origin": ["US-01", "R-01"]
+    },
+    {
+      "id": "US-08",
+      "epic": "E-01",
+      "as_a": "rectora",
+      "want": "distinguir la información y los documentos de cada período académico",
+      "so_that": "se eviten cruces entre el cierre 2025-2026 y los avances 2026-2027",
+      "acceptance_criteria": ["Dado que existen datos de más de un período, cuando se consulta la información, entonces cada registro pertenece a un período académico identificable.", "Dado que se genera un documento, cuando se revisa su encabezado o metadatos, entonces el período académico aparece asociado al documento."],
+      "estimate": 3,
+      "dependencies": ["US-01"],
+      "open_questions": [],
+      "priority": 2,
+      "origin": ["US-08", "R-11"]
+    },
+    {
+      "id": "US-02",
+      "epic": "E-02",
+      "as_a": "secretaria académica",
+      "want": "detectar inconsistencias en nombres, cursos, promociones y promedios",
+      "so_that": "pueda corregirlas antes de generar documentos oficiales",
+      "acceptance_criteria": ["Dado un conjunto de datos cargado, cuando se ejecuta la validación, entonces se listan inconsistencias en nombres, cursos, promociones y promedios.", "Dado que existen inconsistencias, cuando se revisa el resultado, entonces cada una muestra el registro afectado y el tipo de problema."],
+      "estimate": 5,
+      "dependencies": ["US-01"],
+      "open_questions": [],
+      "priority": 3,
+      "origin": ["US-02", "R-02"]
+    },
+    {
+      "id": "US-07",
+      "epic": "E-02",
+      "as_a": "desarrollador de solución",
+      "want": "detectar datos faltantes y estudiantes duplicados en la información cargada",
+      "so_that": "la secretaria pueda priorizar correcciones antes de generar documentos",
+      "acceptance_criteria": ["Dado un conjunto de datos cargado, cuando se ejecutan validaciones técnicas, entonces se reportan registros incompletos y posibles duplicados.", "Dado un reporte de validación, cuando la secretaria lo revisa, entonces puede identificar las correcciones necesarias antes de generar documentos."],
+      "estimate": 3,
+      "dependencies": ["US-01"],
+      "open_questions": [],
+      "priority": 4,
+      "origin": ["US-07", "R-03"]
+    },
+    {
+      "id": "US-03",
+      "epic": "E-03",
+      "as_a": "secretaria académica",
+      "want": "validar la información necesaria para abanderados",
+      "so_that": "se eviten errores en los reconocimientos estudiantiles",
+      "acceptance_criteria": ["Dado un período con datos cargados, cuando se ejecuta la validación de abanderados, entonces se indica si faltan datos o existen promedios inconsistentes.", "Dado que la validación encuentra errores, cuando se intenta generar el listado final, entonces se advierte que la información requiere corrección."],
+      "estimate": 5,
+      "dependencies": ["US-01", "US-02"],
+      "open_questions": [],
+      "priority": 5,
+      "origin": ["US-03", "R-04", "mvp-canvas:riesgos-supuestos"]
+    },
+    {
+      "id": "US-05",
+      "epic": "E-04",
+      "as_a": "secretaria académica",
+      "want": "generar cuadros finales y cuadros de promociones desde una versión validada",
+      "so_that": "se reduzcan reprocesos y retrasos en la entrega",
+      "acceptance_criteria": ["Dado que la información del período está validada, cuando se generan los cuadros finales, entonces se producen documentos basados en esa versión.", "Dado que la información del período no está validada, cuando se intenta generar documentos oficiales, entonces se solicita resolver las inconsistencias primero."],
+      "estimate": 5,
+      "dependencies": ["US-01", "US-02", "US-07"],
+      "open_questions": [],
+      "priority": 6,
+      "origin": ["US-05", "R-05"]
+    },
+    {
+      "id": "US-06",
+      "epic": "E-04",
+      "as_a": "secretaria académica",
+      "want": "identificar correcciones posteriores a un avance generado",
+      "so_that": "no continúe trabajando con una versión desactualizada",
+      "acceptance_criteria": ["Dado que existe un avance generado, cuando se carga una corrección posterior, entonces se marca que el avance debe revisarse nuevamente.", "Dado que hay cambios posteriores, cuando se consulta el estado del documento, entonces se indica que la versión anterior no debe usarse como final."],
+      "estimate": 3,
+      "dependencies": ["US-01", "US-05"],
+      "open_questions": [],
+      "priority": 7,
+      "origin": ["US-06", "R-08"]
+    },
+    {
+      "id": "US-04",
+      "epic": "E-04",
+      "as_a": "rectora",
+      "want": "revisar una versión validada de cuadros finales, promociones y abanderados",
+      "so_that": "pueda firmar documentos oficiales con mayor confianza",
+      "acceptance_criteria": ["Dado que se generan documentos desde datos validados, cuando rectoría revisa la versión final, entonces puede verificar que no existen inconsistencias abiertas.", "Dado que existen inconsistencias pendientes, cuando se intenta enviar una versión a firma, entonces se muestra que no está lista para firma."],
+      "estimate": 3,
+      "dependencies": ["US-05", "US-06"],
+      "open_questions": [],
+      "priority": 8,
+      "origin": ["US-04", "R-06", "R-10", "R-12"]
+    }
+  ]
+}
